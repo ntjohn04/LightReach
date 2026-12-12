@@ -6,7 +6,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 
-	logger::info("PointLightResizer {} loading", SKSE::GetPluginVersion().string());
+	logger::info("Light Reach {} loading", SKSE::GetPluginVersion().string());
 
 	Settings::Load();
 	if (Settings::verboseLog) {

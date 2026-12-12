@@ -1,4 +1,4 @@
-# Point Light Resizer
+# Light Reach
 
 SKSE plugin that multiplies the radius of every point light in Skyrim by a chosen percentage, at runtime.
 It has no ESP and no record edits, so it doesn't conflict with any plugin.
@@ -24,9 +24,9 @@ particle lights. Those are created inside the shader mods themselves.
 
 ## Settings
 
-`Data/SKSE/Plugins/PointLightResizer.ini`
+`Data/SKSE/Plugins/LightReach.ini`
 
-Also adjustable live in game under **SKSE Menu Framework → Point Light Resizer** (optional dependency).
+Also adjustable live in game under **SKSE Menu Framework → Light Reach** (optional dependency).
 Changes there are saved back to the INI.
 
 Community Shaders' Light Limit Fix is recommended. In vanilla Skyrim, lighting the larger radius
@@ -35,17 +35,17 @@ produces a visible hard edge.
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `bEnabled` | 1 | Master switch |
-| `fRadiusPercent` | 100 | Percent added to radius. 100 doubles, 0 is vanilla, -50 halves |
+| `fRadiusPercent` | 25 | Percent added to radius. 100 doubles, 0 is vanilla, -50 halves |
 | `bIncludeShadowLights` | 1 | Also scale shadow-casting lights |
 | `bWarmLightPriority` | 1 | Warm (red/orange/yellow/brown) and near-white lights get the full increase. Strongly coloured lights of other hues blend smoothly down to `fColoredLightShare` |
 | `fColoredLightShare` | 25 | Percent of the increase that strongly coloured, non-warm lights still get |
 | `bVerboseLog` | 0 | Log every resized light with its colour and share |
 
-Log: `Documents/My Games/Skyrim Special Edition/SKSE/PointLightResizer.log`
+Log: `Documents/My Games/Skyrim Special Edition/SKSE/LightReach.log`
 
 ## Build
 
 Requires Visual Studio 2022+ with the C++ workload. Run `./build.ps1`; the output lands in
-`dist/PointLightResizer.zip`, ready to install in MO2.
+`dist/LightReach.zip`, ready to install in MO2.
 
 Requirements in game: SKSE, Address Library for SKSE Plugins. SE 1.5.97 and AE 1.6.x / 1.7.x supported (VR not yet).

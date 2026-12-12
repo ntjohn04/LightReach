@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.25)
 
 project(
-	PointLightResizer
-	VERSION 0.1.0
+	LightReach
+	VERSION 0.3.0
 	LANGUAGES CXX
 )
 
@@ -21,7 +21,7 @@ include(extern/CommonLibSSE-NG/cmake/CommonLibSSE.cmake)
 
 add_commonlibsse_plugin(
 	${PROJECT_NAME}
-	AUTHOR "PointLightResizer"
+	AUTHOR ""
 	USE_ADDRESS_LIBRARY
 	SOURCES
 		src/main.cpp

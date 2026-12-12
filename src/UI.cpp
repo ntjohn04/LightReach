@@ -36,7 +36,6 @@ namespace UI
 				Settings::enabled = enabled;
 				OnChanged(true);
 			}
-			ImGui::SetItemTooltip("Turn off to compare against the normal light radius.");
 
 			float percent = Settings::radiusPercent;
 			if (ImGui::SliderFloat("Radius increase", &percent, Settings::kMinPercent, Settings::kMaxPercent, "%+.0f%%")) {
@@ -46,9 +45,9 @@ namespace UI
 			if (ImGui::IsItemDeactivatedAfterEdit()) {
 				Settings::Save();  // write the INI once, when the slider is released
 			}
-			ImGui::SetItemTooltip("Added to every point light's radius. +100%% = double, 0%% = unchanged. Ctrl+click to type a value.");
+			ImGui::SetItemTooltip("Ctrl+click to type a value.");
 
-			for (const float preset : { 0.0f, 25.0f, 50.0f, 100.0f }) {
+			for (const float preset : { 0.0f, 10.0f, 25.0f, 35.0f, 50.0f }) {
 				char label[16];
 				std::snprintf(label, sizeof(label), "%+.0f%%", preset);
 				if (ImGui::Button(label)) {
@@ -64,23 +63,25 @@ namespace UI
 				Settings::includeShadowLights = shadows;
 				OnChanged(true);
 			}
+			ImGui::SetItemTooltip("Turn off if you notice shadow flicker.");
 
 			bool warm = Settings::warmLightPriority;
 			if (ImGui::Checkbox("Prioritize warm lights", &warm)) {
 				Settings::warmLightPriority = warm;
 				OnChanged(true);
 			}
-			ImGui::SetItemTooltip(
-				"Firelight colours (reds, oranges, yellows, browns) and near-white lights get the full increase.\n"
-				"Strongly coloured lights of other hues (green alchemy glow, blue magic, purple...) blend smoothly\n"
-				"down to %.0f%% of it.",
-				Settings::coloredLightShare.load());
+			ImGui::SetItemTooltip("Fire and white lights get the full increase.\nColoured lights (green, blue, purple) get less.");
 
 			ImGui::Separator();
-			ImGui::Text("Effective multiplier: x%.2f", Settings::Multiplier());
+			if (ImGui::Button("Restore defaults")) {
+				Settings::ResetToDefaults();
+				OnChanged(true);
+			}
+
 			const auto stats = LightScaler::GetStats();
-			ImGui::TextDisabled("Point lights tracked: %u   Changed by something else (last ~10 s): %u",
+			ImGui::TextDisabled("Point lights: %u   Changed by game/mods (last 10 s): %u",
 				stats.trackedLights, stats.rewrittenLights);
+			ImGui::SetItemTooltip("Lights whose radius the game or another mod reset. Normal for some lights;\nthe increase is reapplied automatically.");
 		}
 	}
 
@@ -93,7 +94,7 @@ namespace UI
 			logger::info("SKSE Menu Framework not found; in-game menu disabled (INI still works)");
 			return;
 		}
-		SKSEMenuFramework::SetSection("Point Light Resizer");
+		SKSEMenuFramework::SetSection("Light Reach");
 		SKSEMenuFramework::AddSectionItem("Settings", Render);
 		logger::info("Registered SKSE Menu Framework page");
 	}

@@ -25,7 +25,7 @@ namespace Settings
 	std::filesystem::path IniPath()
 	{
 		// Relative to the game's working directory; MO2's VFS maps this to the mod's own folder.
-		return std::filesystem::path("Data/SKSE/Plugins/PointLightResizer.ini");
+		return std::filesystem::path("Data/SKSE/Plugins/LightReach.ini");
 	}
 
 	void Load()
@@ -93,8 +93,17 @@ namespace Settings
 			<< "; of other hues (green, blue, purple...) blend down to fColoredLightShare percent of it.\n"
 			<< "bWarmLightPriority = " << (warmLightPriority.load() ? 1 : 0) << "\n"
 			<< "fColoredLightShare = " << coloredLightShare.load() << "\n"
-			<< "; Log every light that gets resized (debug only, noisy).\n"
+			<< "; Log every light that gets resized (with its colour and how much of the increase it got), plus a\n"
+			<< "; periodic summary of lights whose radius something else keeps rewriting. Debug only, noisy.\n"
 			<< "bVerboseLog = " << (verboseLog.load() ? 1 : 0) << "\n";
+	}
+
+	void ResetToDefaults()
+	{
+		enabled = Defaults::enabled;
+		radiusPercent = Defaults::radiusPercent;
+		includeShadowLights = Defaults::includeShadowLights;
+		warmLightPriority = Defaults::warmLightPriority;
 	}
 
 	float Multiplier()

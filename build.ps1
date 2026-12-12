@@ -1,4 +1,4 @@
-# Builds PointLightResizer and stages an MO2-installable mod in .\dist.
+# Builds Light Reach and stages an MO2-installable mod in .\dist.
 # Everything (build tree, vcpkg packages, vcpkg download/binary caches) stays inside this folder.
 param(
 	[ValidateSet('Release', 'Debug')]
@@ -26,19 +26,21 @@ cmake -S $root -B $buildDir -G Ninja `
 	"-DVCPKG_INSTALLED_DIR=$root\.vcpkg\installed"
 if ($LASTEXITCODE) { throw "CMake configure failed ($LASTEXITCODE)" }
 
-cmake --build $buildDir --target PointLightResizer
+cmake --build $buildDir --target LightReach
 if ($LASTEXITCODE) { throw "Build failed ($LASTEXITCODE)" }
 
-# Stage mod folder: dist\PointLightResizer\SKSE\Plugins\...
-$mod = Join-Path $root 'dist\PointLightResizer'
+# Stage mod folder: dist\LightReach\SKSE\Plugins\...
+$mod = Join-Path $root 'dist\LightReach'
 $plugins = Join-Path $mod 'SKSE\Plugins'
 if (Test-Path $mod) { Remove-Item -Recurse -Force $mod }
 New-Item -ItemType Directory -Force $plugins | Out-Null
-Copy-Item (Join-Path $buildDir 'PointLightResizer.dll') $plugins
-if (Test-Path (Join-Path $buildDir 'PointLightResizer.pdb')) { Copy-Item (Join-Path $buildDir 'PointLightResizer.pdb') $plugins }
-Copy-Item (Join-Path $root 'data\PointLightResizer.ini') $plugins
+Copy-Item (Join-Path $buildDir 'LightReach.dll') $plugins
+if (Test-Path (Join-Path $buildDir 'LightReach.pdb')) { Copy-Item (Join-Path $buildDir 'LightReach.pdb') $plugins }
+Copy-Item (Join-Path $root 'data\LightReach.ini') $plugins
 
-$zip = Join-Path $root 'dist\PointLightResizer.zip'
+$zip = Join-Path $root 'dist\LightReach.zip'
 if (Test-Path $zip) { Remove-Item -Force $zip }
-Compress-Archive -Path (Join-Path $mod '*') -DestinationPath $zip
+# tar writes standard forward-slash zip paths (Compress-Archive in PowerShell 5.1 uses backslashes).
+& "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $mod SKSE
+if ($LASTEXITCODE) { throw "Packaging failed ($LASTEXITCODE)" }
 Write-Host "Built $Config -> $zip"
