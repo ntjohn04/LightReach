@@ -49,3 +49,8 @@ Requires Visual Studio 2022+ with the C++ workload. Run `./build.ps1`; the outpu
 `dist/LightReach.zip`, ready to install in MO2.
 
 Requirements in game: SKSE, Address Library for SKSE Plugins. SE 1.5.97 and AE 1.6.x / 1.7.x supported (VR not yet).
+
+## License
+
+GPL-3.0 (see `LICENSE`), as required by CommonLibSSE-NG, which is statically linked.
+`extern/SKSEMenuFramework/SKSEMenuFramework.h` is MIT-licensed (see the LICENSE file next to it).
